@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
@@ -158,7 +158,7 @@ async def chat(p: ChatRequest):
 
     return {
         "answer": await get_ai_response(prompt),
-        "provider": "Ollama"
+        "provider": "Groq"
     }
 
 
@@ -175,7 +175,7 @@ async def routine(p: RoutineRequest):
 
     return {
         "routine": await get_ai_response(prompt),
-        "provider": "Ollama"
+        "provider": "Groq"
     }
 
 
@@ -192,7 +192,7 @@ async def indoor_tips(p: RoutineRequest):
 
     return {
         "tips": await get_ai_response(prompt),
-        "provider": "Ollama"
+        "provider": "Groq"
     }
 
 
@@ -209,7 +209,7 @@ async def sustainable(p: RoutineRequest):
 
     return {
         "alternatives": await get_ai_response(prompt),
-        "provider": "Ollama"
+        "provider": "Groq"
     }
 
 
@@ -227,5 +227,6 @@ async def impact(p: RoutineRequest):
 
     return {
         "report": await get_ai_response(prompt),
-        "provider": "Ollama"
+        "provider": "Groq"
     }
+
