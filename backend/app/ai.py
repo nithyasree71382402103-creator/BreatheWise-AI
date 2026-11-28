@@ -1,55 +1,45 @@
-
+import os
 import httpx
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-OLLAMA_MODEL = "qwen2.5:0.5b"
-
-SYSTEM_RULES = (
-    "You are BreatheWise AI, an air quality assistant. "
-    "Answer directly in 3 short bullet points. "
-    "Use simple professional English. "
-    "Avoid introductions and unnecessary explanations. "
-    "Do not repeat all pollutant readings. "
-    "Never invent AQI values or carbon savings. "
-    "Do not describe AQI as an average of pollutants. "
-    "Do not recommend essential oils or plants as air purifiers. "
-    "Do not diagnose medical conditions. "
-    "Recommend ventilation only when outdoor air is cleaner. "
-    "Finish your answer within 80 words."
-)
-
-client = httpx.Client(timeout=120.0)
-
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 def generate_ai_text(prompt: str) -> str:
-    try:
-        response = client.post(
-            OLLAMA_URL,
-            json={
-                "model": OLLAMA_MODEL,
-                "prompt": prompt,
-                "system": SYSTEM_RULES,
-                "stream": False,
-                "keep_alive": "60m",
-                "options": {
-                    "temperature": 0.1,
-                    "num_predict": 180,
-                    "num_ctx": 2048
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is not configured.")
+
+    response = httpx.post(
+        GROQ_URL,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        json={
+            "model": os.getenv(
+                "GROQ_MODEL", "llama-3.1-8b-instant"
+            ),
+            "messages": [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are BreatheWise AI, an air quality "
+                        "and sustainability assistant. "
+                        "Give accurate, concise, practical advice. "
+                        "Never invent AQI values. "
+                        "Avoid medical diagnoses."
+                    )
+                },
+                {
+                    "role": "user",
+                    "content": prompt
                 }
-            }
-        )
+            ],
+            "temperature": 0.3,
+            "max_tokens": 500
+        },
+        timeout=60.0
+    )
 
-        response.raise_for_status()
-
-        return response.json().get(
-            "response", "No response received."
-        )
-
-    except httpx.ConnectError:
-        return "Please start Ollama."
-
-    except httpx.TimeoutException:
-        return "Response timed out. Please try again."
-
-    except Exception as e:
-        return f"AI error: {str(e)}"
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
