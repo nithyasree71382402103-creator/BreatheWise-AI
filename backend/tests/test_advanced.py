@@ -1,4 +1,4 @@
-
+﻿
 import pytest
 import httpx
 
@@ -613,7 +613,7 @@ async def test_air_quality_service(anyio_backend):
             "pm2_5": 10
         },
         "hourly": {
-            "time": ["10:00", "11:00", "12:00"],
+            "time": ["2026-11-29T10:00", "2026-11-29T11:00", "2026-11-29T12:00"],
             "us_aqi": [45, None, 50]
         },
         "current_units": {
@@ -711,3 +711,4 @@ def test_disallowed_frontend_origin():
         "access-control-allow-origin"
         not in response.headers
     )
+
