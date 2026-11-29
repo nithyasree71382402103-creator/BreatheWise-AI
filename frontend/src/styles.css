@@ -250,4 +250,50 @@ button:disabled {
         animation: none;
     }
 }
+/* Accessibility improvements */
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #16803c;
+  outline-offset: 4px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+}
+
+button,
+input,
+select {
+  min-height: 44px;
+}
+
+.markdown-content {
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
