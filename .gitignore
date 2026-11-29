@@ -12,3 +12,10 @@ __pycache__/
 *.log
 *.pem
 *.key
+
+# Testing artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+__pycache__/
