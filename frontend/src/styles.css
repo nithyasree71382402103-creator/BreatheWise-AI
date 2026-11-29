@@ -297,3 +297,61 @@ select {
     scroll-behavior: auto !important;
   }
 }
+/* Advanced Accessibility Improvements */
+
+main p,
+main small,
+main label,
+main .muted {
+    color: #405b53;
+}
+
+.sidebar p,
+.sidebar small,
+.sidebar label {
+    color: #c5ddd5;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #52665e;
+    opacity: 1;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid #16803d;
+    outline-offset: 4px;
+}
+
+.sidebar button:focus-visible {
+    outline-color: #a7f3d0;
+}
+
+button,
+input,
+select {
+    min-height: 44px;
+}
+
+.markdown-content {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.markdown-content li {
+    margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
